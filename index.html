@@ -94,7 +94,25 @@ function playSound(type){
   if(type==='rire'){ o.type='square'; for(let i=0;i<5;i++){ o.frequency.setValueAtTime(600,t+i*0.12); o.frequency.setValueAtTime(300,t+i*0.12+0.06); } g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.7); o.start(t); o.stop(t+0.7); }
   if(type==='fail'){ o.type='sine'; o.frequency.setValueAtTime(400,t); o.frequency.linearRampToValueAtTime(100,t+0.8); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.8); o.start(t); o.stop(t+0.8); }
   if(type==='victory'){ o.type='triangle'; [523,659,784,1046].forEach((f,i)=>{ o.frequency.setValueAtTime(f,t+i*0.15); }); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.8); o.start(t); o.stop(t+0.8); }
-  if(type==='laser'){ o.type='sawtooth'; o.frequency.setValueAtTime(1200,t); o.frequency.exponentialRampToValueAtTime(100,t+0.3); g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.3); o.start(t); o.stop(t+0.3); }
+  if(type==='laser')if(type==='explosion'){ o.type='sawtooth'; o.frequency.setValueAtTime(100,t); o.frequency.exponentialRampToValueAtTime(30,t+0.6); g.gain.setValueAtTime(0.5,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.6); o.start(t); o.stop(t+0.6); }
+if(type==='sirene'){ o.type='sine'; for(let i=0;i<3;i++){ o.frequency.setValueAtTime(600,t+i*0.3); o.frequency.setValueAtTime(900,t+i*0.3+0.15); } g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+1); o.start(t); o.stop(t+1); }
+if(type==='saut'){ o.type='sine'; o.frequency.setValueAtTime(200,t); o.frequency.exponentialRampToValueAtTime(800,t+0.2); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.2); o.start(t); o.stop(t+0.2); }
+if(type==='piece'){ o.type='square'; o.frequency.setValueAtTime(900,t); o.frequency.setValueAtTime(1400,t+0.1); g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.3); o.start(t); o.stop(t+0.3); }
+if(type==='vache'){ o.type='sawtooth'; o.frequency.setValueAtTime(150,t); o.frequency.setValueAtTime(100,t+0.4); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.5); o.start(t); o.stop(t+0.5); }
+if(type==='cri'){ o.type='sawtooth'; o.frequency.setValueAtTime(800,t); o.frequency.linearRampToValueAtTime(300,t+0.5); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.5); o.start(t); o.stop(t+0.5); }
+if(type==='petard'){ o.type='square'; o.frequency.setValueAtTime(2000,t); g.gain.setValueAtTime(0.4,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.1); o.start(t); o.stop(t+0.1); }
+if(type==='bip'){ o.type='sine'; o.frequency.setValueAtTime(1000,t); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.3); o.start(t); o.stop(t+0.3); }
+if(type==='trompette'){ o.type='sawtooth'; o.frequency.setValueAtTime(400,t); o.frequency.setValueAtTime(500,t+0.2); o.frequency.setValueAtTime(600,t+0.4); g.gain.setValueAtTime(0.25,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.6); o.start(t); o.stop(t+0.6); }
+if(type==='fantome'){ o.type='sine'; o.frequency.setValueAtTime(300,t); o.frequency.linearRampToValueAtTime(600,t+0.5); o.frequency.linearRampToValueAtTime(200,t+1); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+1); o.start(t); o.stop(t+1); }{ o.type='sawtooth'; o.frequency.setValueAtTime(1200,t); o.frequency.exponentialRampToValueAtTime(100,t+0.3); g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.3); o.start(t); o.stop(t+0.3); }<div class="son-btn" onclick="playSound('explosion')"><span>💥</span><b>EXPLOSION</b></div>
+<div class="son-btn" onclick="playSound('sirene')"><span>🚨</span><b>SIRÈNE</b></div>
+<div class="son-btn" onclick="playSound('saut')"><span>🦘</span><b>SAUT</b></div>
+<div class="son-btn" onclick="playSound('piece')"><span>🪙</span><b>PIÈCE MARIO</b></div>
+<div class="son-btn" onclick="playSound('vache')"><span>🐮</span><b>VACHE</b></div>
+<div class="son-btn" onclick="playSound('cri')"><span>😱</span><b>CRI</b></div>
+<div class="son-btn" onclick="playSound('petard')"><span>🧨</span><b>PÉTARD</b></div>
+<div class="son-btn" onclick="playSound('bip')"><span>📱</span><b>BIP BIP</b></div>
+<div class="son-btn" onclick="playSound('trompette')"><span>🎺</span><b>TROMPETTE</b></div>
+<div class="son-btn" onclick="playSound('fantome')"><span>👻</span><b>FANTÔME</b></div>
 }
 </script>
 </body>
