@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INKLI NEWS - Jeux Vidéo & Sons Rigolos</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0a0a0a;color:white}
+  header{background:#7c3aed;padding:20px;text-align:center;position:sticky;top:0;z-index:10}
+  header h1{font-size:28px}
+  nav{display:flex;justify-content:center;gap:10px;margin-top:15px}
+  nav button{background:white;color:black;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
+  nav button.active{background:#facc15}
+  .container{max-width:900px;margin:0 auto;padding:20px}
+  .badge{background:#ef4444;display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
+  .card{background:#1a1a1a;border-radius:16px;padding:18px;margin-bottom:18px;border:1px solid #333}
+  .card h2{font-size:20px;margin-bottom:8px}
+  .card p{opacity:.85;line-height:1.5}
+  .card img{width:100%;border-radius:12px;margin:10px 0}
+  .date{font-size:12px;opacity:.6;margin-top:8px}
+  .sons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .son-btn{background:#222;border:2px solid #7c3aed;border-radius:16px;padding:20px 10px;text-align:center;cursor:pointer}
+  .son-btn:active{transform:scale(.95);background:#7c3aed}
+  .son-btn span{font-size:35px;display:block}
+  .son-btn b{display:block;margin-top:8px}
+  footer{text-align:center;padding:30px;opacity:.6;font-size:13px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎮 INKLI NEWS 😂</h1>
+  <p>Les news jeux vidéo + les sons les plus rigolos</p>
+  <nav>
+    <button id="btn-news" class="active" onclick="show('news')">📰 NEWS</button>
+    <button id="btn-sons" onclick="show('sons')">🔊 SONS RIGOLOS</button>
+  </nav>
+</header>
+<div class="container">
+  <div id="news">
+    <div class="card">
+      <span class="badge">🔥 À LA UNE</span>
+      <h2>Fortnite : Nouvelle saison, nouvelle map !</h2>
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800">
+      <p>La nouvelle saison est sortie ! Nouvelle map, nouvelles armes et un boss secret que personne n'arrive à battre. Tu as déjà testé ?</p>
+      <div class="date">Publié aujourd'hui • Par Inkli20</div>
+    </div>
+    <div class="card">
+      <span class="badge" style="background:#22c55e">NOUVEAU</span>
+      <h2>Geometry Dash : Le niveau impossible enfin réussi ?</h2>
+      <p>Un joueur a réussi le niveau que tout le monde disait impossible après 5000 essais. La vidéo fait le tour de TikTok. Respect.</p>
+      <div class="date">Hier • Par Inkli20</div>
+    </div>
+    <div class="card">
+      <span class="badge" style="background:#3b82f6">MINECRAFT</span>
+      <h2>Minecraft : Un mec a construit toute sa ville en survie</h2>
+      <p>Il a mis 1 an pour construire sa ville entière, maison par maison, sans tricher. Le résultat est incroyable.</p>
+      <div class="date">Il y a 2 jours • Par Inkli20</div>
+    </div>
+    <div class="card">
+      <span class="badge" style="background:#f59e0b">RUMEUR</span>
+      <h2>GTA 6 : La date de sortie se précise ?</h2>
+      <p>Des leaks disent que le jeu serait encore plus grand que prévu. On attend la confirmation officielle, mais tout le monde est hypé.</p>
+      <div class="date">Il y a 3 jours • Par Inkli20</div>
+    </div>
+  </div>
+  <div id="sons" class="hidden">
+    <div class="card"><h2>🔊 Appuie pour faire le son !</h2><p>Mets le son à fond et fais écouter à tes potes.</p></div>
+    <div class="sons">
+      <div class="son-btn" onclick="playSound('airhorn')"><span>📢</span><b>AIRHORN</b></div>
+      <div class="son-btn" onclick="playSound('fart')"><span>💨</span><b>PROUT</b></div>
+      <div class="son-btn" onclick="playSound('rire')"><span>😂</span><b>RIRE MALÉFIQUE</b></div>
+      <div class="son-btn" onclick="playSound('fail')"><span>😭</span><b>OH NON !</b></div>
+      <div class="son-btn" onclick="playSound('victory')"><span>🏆</span><b>VICTOIRE</b></div>
+      <div class="son-btn" onclick="playSound('laser')"><span>🔫</span><b>LASER</b></div>
+    </div>
+  </div>
+</div>
+<footer>© 2026 INKLI NEWS - Fait par Inkli20</footer>
+<script>
+function show(page){
+  document.getElementById('news').classList.toggle('hidden', page!=='news');
+  document.getElementById('sons').classList.toggle('hidden', page!=='sons');
+  document.getElementById('btn-news').classList.toggle('active', page==='news');
+  document.getElementById('btn-sons').classList.toggle('active', page==='sons');
+}
+let ctx;
+function playSound(type){
+  if(!ctx) ctx = new (window.AudioContext||window.webkitAudioContext)();
+  let o = ctx.createOscillator(); let g = ctx.createGain(); o.connect(g); g.connect(ctx.destination); let t = ctx.currentTime;
+  if(type==='airhorn'){ o.type='sawtooth'; o.frequency.setValueAtTime(220,t); o.frequency.setValueAtTime(233,t+0.3); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.8); o.start(t); o.stop(t+0.8); }
+  if(type==='fart'){ o.type='sawtooth'; o.frequency.setValueAtTime(80,t); o.frequency.linearRampToValueAtTime(40,t+0.4); g.gain.setValueAtTime(0.4,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.4); o.start(t); o.stop(t+0.4); }
+  if(type==='rire'){ o.type='square'; for(let i=0;i<5;i++){ o.frequency.setValueAtTime(600,t+i*0.12); o.frequency.setValueAtTime(300,t+i*0.12+0.06); } g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.7); o.start(t); o.stop(t+0.7); }
+  if(type==='fail'){ o.type='sine'; o.frequency.setValueAtTime(400,t); o.frequency.linearRampToValueAtTime(100,t+0.8); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.8); o.start(t); o.stop(t+0.8); }
+  if(type==='victory'){ o.type='triangle'; [523,659,784,1046].forEach((f,i)=>{ o.frequency.setValueAtTime(f,t+i*0.15); }); g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.8); o.start(t); o.stop(t+0.8); }
+  if(type==='laser'){ o.type='sawtooth'; o.frequency.setValueAtTime(1200,t); o.frequency.exponentialRampToValueAtTime(100,t+0.3); g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.01,t+0.3); o.start(t); o.stop(t+0.3); }
+}
+</script>
+</body>
+</html>
